@@ -19,6 +19,9 @@
 
 No separate music player UI to live in, no duplicate tracks from multi-artist albums, and no broken Recently Played history when songs get cached or evicted.
 
+> [!NOTE]
+> **AI-Generated Project:** Powerfin is primarily written by AI — specifically **Google Antigravity** (mostly powered by **Neon 4**) — under human direction, testing, and iteration. Please review the code and use at your own discretion; bug reports and pull requests are welcome.
+
 ---
 
 ## Standalone vs. Enhanced Plugin Mode
@@ -136,5 +139,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for local build instructions and project 
 
 ## Disclaimer & License
 
+- **AI Authorship:** This codebase (both the Android app and Jellyfin plugin) is predominantly AI-authored using **Google Antigravity** (mostly with **Neon 4**), guided and tested by the repository maintainer.
 - **Independent Community Project:** Powerfin is an independent open-source project and is not affiliated with, endorsed by, or officially connected to **Poweramp / Max MP** or the **Jellyfin Project**. All product names and trademarks belong to their respective owners.
 - **License:** Licensed under the [GNU General Public License v3.0](LICENSE).
