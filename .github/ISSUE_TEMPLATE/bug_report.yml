@@ -1,0 +1,66 @@
+name: Bug Report
+description: Report a playback issue, crash, sync problem, or Jellyfin plugin bug
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! For playback skips or streaming issues, copying the **Playback Trace** from Powerfin makes debugging dramatically faster.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear summary of the issue and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Poweramp and play an uncached/cached track...
+        2. Seek to...
+        3. Track skips / fails...
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: Powerfin Android version
+      placeholder: "e.g. v1.2.6 (arm64-v8a)"
+    validations:
+      required: true
+  - type: input
+    id: jellyfin_version
+    attributes:
+      label: Jellyfin server & Powerfin Bridge plugin version
+      placeholder: "e.g. Jellyfin 12.4.0, Powerfin Bridge 1.2.1.0 (or Standard API mode)"
+    validations:
+      required: true
+  - type: input
+    id: device_info
+    attributes:
+      label: Device, Android version & Poweramp build
+      placeholder: "e.g. Android 15, Poweramp build 988"
+    validations:
+      required: true
+  - type: dropdown
+    id: network_setup
+    attributes:
+      label: Networking / Proxy setup
+      options:
+        - Direct (LAN / HTTPS)
+        - Reverse Proxy (nginx / Caddy / Traefik / Cloudflare)
+        - Forward Proxy (HTTP / HTTPS)
+        - Both Forward & Reverse Proxy
+        - Offline (Cached Tracks)
+    validations:
+      required: false
+  - type: textarea
+    id: playback_trace
+    attributes:
+      label: Playback Trace / Logs (optional but very helpful)
+      description: Open Powerfin -> Playback Trace -> Copy, and paste here (no passwords or tokens are included).
+      render: text
+    validations:
+      required: false

@@ -1,0 +1,29 @@
+name: Feature Request
+description: Suggest an improvement or new capability for Powerfin
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem or use case does this solve?
+      description: Describe the workflow or pain point you're trying to improve.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should this work in the Android app or Jellyfin plugin?
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Affected component
+      options:
+        - Android App (Poweramp Provider / UI / Cache)
+        - Jellyfin Plugin (Server API / Transcoding)
+        - Both Android App & Jellyfin Plugin
+        - Documentation / CI
+    validations:
+      required: false

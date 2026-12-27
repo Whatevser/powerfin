@@ -15,7 +15,7 @@ import org.json.JSONObject
  */
 object ObtainiumLinkBuilder {
     const val REPO_OWNER = "Whatevser"
-    const val REPO_NAME = "poweramp-jellyfin-plugin"
+    const val REPO_NAME = "powerfin"
     const val GITHUB_REPO_URL = "https://github.com/$REPO_OWNER/$REPO_NAME"
     const val GITHUB_RELEASES_URL = "$GITHUB_REPO_URL/releases"
     const val OBTAINIUM_RELEASES_URL = "https://github.com/ImranR98/Obtainium/releases/latest"

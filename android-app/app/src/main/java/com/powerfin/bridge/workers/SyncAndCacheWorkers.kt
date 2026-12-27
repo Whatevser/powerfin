@@ -34,11 +34,10 @@ class LibrarySyncWorker(
         val config = db.loadConfig()
         if (!config.isConfigured) return Result.success()
 
-        val forceFull = inputData.getBoolean(KEY_FORCE_FULL, false)
         val api = JellyfinApiClient()
 
         return try {
-            val outcome = api.syncLibrary(config, forceFull) { tracks, replaceAll, deletedIds ->
+            val outcome = api.syncLibrary(config, forceFull = false) { tracks, replaceAll, deletedIds ->
                 db.upsertTracksPreservingCache(tracks, replaceAll, deletedIds)
             }
 
@@ -69,9 +68,7 @@ class LibrarySyncWorker(
     }
 
     companion object {
-        private const val KEY_FORCE_FULL = "force_full"
         private const val PERIODIC_WORK_NAME = "powerfin_periodic_sync"
-        private const val ONE_SHOT_WORK_NAME = "powerfin_manual_sync"
 
         fun schedulePeriodic(context: Context) {
             val constraints = Constraints.Builder()
@@ -83,17 +80,6 @@ class LibrarySyncWorker(
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 PERIODIC_WORK_NAME,
                 ExistingPeriodicWorkPolicy.KEEP,
-                req
-            )
-        }
-
-        fun enqueueNow(context: Context, forceFull: Boolean = false) {
-            val req = OneTimeWorkRequestBuilder<LibrarySyncWorker>()
-                .setInputData(Data.Builder().putBoolean(KEY_FORCE_FULL, forceFull).build())
-                .build()
-            WorkManager.getInstance(context).enqueueUniqueWork(
-                ONE_SHOT_WORK_NAME,
-                ExistingWorkPolicy.REPLACE,
                 req
             )
         }

@@ -29,7 +29,7 @@ class AppUpdateAndObtainiumTest {
         val appJson = JSONObject(decodedJson)
 
         assertEquals("com.powerfin.bridge", appJson.getString("id"))
-        assertEquals("https://github.com/Whatevser/poweramp-jellyfin-plugin", appJson.getString("url"))
+        assertEquals("https://github.com/Whatevser/powerfin", appJson.getString("url"))
         assertEquals("Whatevser", appJson.getString("author"))
         assertEquals("Powerfin", appJson.getString("name"))
         assertEquals("GitHub", appJson.getString("overrideSource"))
@@ -74,7 +74,7 @@ class AppUpdateAndObtainiumTest {
                 "name": "Powerfin Jellyfin Plugin v1.9.0.0",
                 "draft": false,
                 "prerelease": false,
-                "html_url": "https://github.com/Whatevser/poweramp-jellyfin-plugin/releases/tag/plugin-v1.9.0.0",
+                "html_url": "https://github.com/Whatevser/powerfin/releases/tag/plugin-v1.9.0.0",
                 "body": "Server plugin only",
                 "published_at": "2026-12-21T00:00:00Z",
                 "assets": [
@@ -118,7 +118,7 @@ class AppUpdateAndObtainiumTest {
                 "name": "Powerfin Android v1.2.1",
                 "draft": false,
                 "prerelease": false,
-                "html_url": "https://github.com/Whatevser/poweramp-jellyfin-plugin/releases/tag/app-v1.2.1",
+                "html_url": "https://github.com/Whatevser/powerfin/releases/tag/app-v1.2.1",
                 "body": "- Added App Management\n- Fixed Obtainium filtering",
                 "published_at": "2026-12-20T22:00:00Z",
                 "assets": [
@@ -203,7 +203,7 @@ class AppUpdateAndObtainiumTest {
                 "name": "Powerfin Android v1.2.5",
                 "draft": false,
                 "prerelease": false,
-                "html_url": "https://github.com/Whatevser/poweramp-jellyfin-plugin/releases/tag/app-v1.2.5",
+                "html_url": "https://github.com/Whatevser/powerfin/releases/tag/app-v1.2.5",
                 "body": "Bug fixes",
                 "published_at": "2026-12-20T23:00:00Z",
                 "assets": [

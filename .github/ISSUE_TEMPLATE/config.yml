@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Releases & Downloads
+    url: https://github.com/Whatevser/powerfin/releases
+    about: Download the latest Powerfin Android APK or Jellyfin plugin release
+  - name: Security Vulnerability Report
+    url: https://github.com/Whatevser/powerfin/security/advisories/new
+    about: Privately disclose a security issue instead of filing a public bug report

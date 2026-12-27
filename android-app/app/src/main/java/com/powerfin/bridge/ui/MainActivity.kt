@@ -235,7 +235,7 @@ private fun PowerfinScreen() {
     var showBitrateMenu by remember { mutableStateOf(false) }
     var pendingDestructive by remember { mutableStateOf<PendingDestructiveAction?>(null) }
 
-    // Plugin diagnostics (TODO #6)
+    // Plugin diagnostics
     var pluginDiag by remember { mutableStateOf(PluginDiagnostic()) }
     var checkingPlugin by remember { mutableStateOf(false) }
 
@@ -245,7 +245,7 @@ private fun PowerfinScreen() {
     var jellyfinRescanProgress by remember { mutableStateOf<Float?>(null) }
     var jellyfinRescanJob by remember { mutableStateOf<Job?>(null) }
 
-    // Settings Backup & Restore (TODO #7)
+    // Settings Backup & Restore
     var exportIncludeCredentials by remember { mutableStateOf(true) }
 
     // App Management (updates & Obtainium)
@@ -600,7 +600,7 @@ private fun PowerfinScreen() {
         }
     }
 
-    // SAF Export Settings launcher (TODO #7)
+    // SAF Export Settings launcher
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri: Uri? ->
@@ -631,7 +631,7 @@ private fun PowerfinScreen() {
         }
     }
 
-    // SAF Import Settings launcher (TODO #7)
+    // SAF Import Settings launcher
     val importLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
@@ -724,7 +724,7 @@ private fun PowerfinScreen() {
         }
     }
 
-    // Destructive cache confirmation dialog (TODO #2)
+    // Destructive cache confirmation dialog
     pendingDestructive?.let { dialog ->
         AlertDialog(
             onDismissRequest = {
@@ -1677,7 +1677,7 @@ private fun PowerfinScreen() {
                         }
                     }
 
-                    // Dedicated Plugin Status & Red Error Debug Panel (TODO #6)
+                    // Dedicated Plugin Status & Error Debug Panel
                     HorizontalDivider()
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -2161,7 +2161,7 @@ private fun PowerfinScreen() {
                 }
             }
 
-            // 3. Settings Export & Import (TODO #7)
+            // 3. Settings Export & Import
             ElevatedCard(modifier = Modifier.fillMaxWidth()) {
                 Column(
                     modifier = Modifier.padding(16.dp),

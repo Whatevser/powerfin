@@ -185,8 +185,6 @@ class LocalCachedAudioServer internal constructor(
         return "http://127.0.0.1:$activePort/track/$trackId?t=$authToken"
     }
 
-    fun buildCachedTrackUrl(trackId: String): String = buildTrackUrl(trackId)
-
     private fun acceptLoop(server: ServerSocket) {
         while (!server.isClosed) {
             val client = try {

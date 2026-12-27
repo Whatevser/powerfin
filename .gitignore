@@ -1,11 +1,30 @@
-node_modules/
+# Android / Gradle
+android-app/.gradle/
+android-app/local.properties
+android-app/build/
+android-app/app/build/
 build/
-dist/
-coverage/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# .NET / Jellyfin Plugin
+jellyfin-plugin/bin/
+jellyfin-plugin/obj/
+jellyfin-plugin/publish/
+jellyfin-plugin/dist/
+jellyfin-plugin/*.zip
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
 .DS_Store
+Thumbs.db
 *.log
-.env*
-!.env.example
+
+# Signing Secrets (NEVER commit)
 *.keystore
 *.jks
 *.p12
