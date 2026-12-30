@@ -68,16 +68,6 @@
             android:foregroundServiceType="mediaPlayback"
             android:process=":provider" />
 
-        <!-- Receives Poweramp track change events for next-track pre-caching and scrobbling -->
-        <receiver
-            android:name=".poweramp.PowerampEventReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.maxmpz.audioplayer.TRACK_CHANGED" />
-                <action android:name="com.maxmpz.audioplayer.STATUS_CHANGED" />
-            </intent-filter>
-        </receiver>
-
     </application>
 
 </manifest>

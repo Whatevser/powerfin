@@ -3,7 +3,6 @@ package com.powerfin.bridge.workers
 import android.content.Context
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
-import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
@@ -141,52 +140,6 @@ class CoverArtCacheWorker(
 
         fun cancel(context: Context) {
             WorkManager.getInstance(context).cancelUniqueWork(UNIQUE_NAME)
-        }
-    }
-}
-
-/**
- * Downloads specific tracks (active track + next tracks in album) into the offline audio cache.
- */
-class TrackDownloadWorker(
-    appContext: Context,
-    params: WorkerParameters
-) : CoroutineWorker(appContext, params) {
-
-    override suspend fun doWork(): Result {
-        val ids = inputData.getStringArray(KEY_TRACK_IDS) ?: return Result.success()
-        val db = PowerfinDatabase.getInstance(applicationContext)
-        val cache = TrackCacheManager(applicationContext)
-
-        for (id in ids) {
-            if (isStopped) break
-            val track = db.getTrackById(id) ?: continue
-            cache.downloadTrackToForeverCache(track)
-        }
-        return Result.success()
-    }
-
-    companion object {
-        private const val PRECACHE_WORK_NAME = "powerfin_precache_next"
-        private const val KEY_TRACK_IDS = "track_ids"
-
-        fun enqueueTracks(context: Context, trackIds: List<String>) {
-            if (trackIds.isEmpty()) return
-            val constraints = Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.CONNECTED)
-                .build()
-            val data = Data.Builder()
-                .putStringArray(KEY_TRACK_IDS, trackIds.distinct().toTypedArray())
-                .build()
-            val req = OneTimeWorkRequestBuilder<TrackDownloadWorker>()
-                .setConstraints(constraints)
-                .setInputData(data)
-                .build()
-            WorkManager.getInstance(context).enqueueUniqueWork(
-                PRECACHE_WORK_NAME,
-                ExistingWorkPolicy.REPLACE,
-                req
-            )
         }
     }
 }

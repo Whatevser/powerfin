@@ -45,6 +45,7 @@ class PowerfinDocumentsProvider : DocumentsProvider() {
     private lateinit var db: PowerfinDatabase
     private lateinit var cacheManager: TrackCacheManager
     private lateinit var traceStore: PlaybackTraceStore
+    private lateinit var sessionManager: PlaybackSessionManager
     private lateinit var localAudioServer: LocalCachedAudioServer
     private val api = JellyfinApiClient()
     private val appUpdatedMs: Long by lazy {
@@ -60,6 +61,10 @@ class PowerfinDocumentsProvider : DocumentsProvider() {
         db = PowerfinDatabase.getInstance(appCtx)
         cacheManager = TrackCacheManager(appCtx)
         traceStore = PlaybackTraceStore.forContext(appCtx)
+        sessionManager = PlaybackSessionManager(db, cacheManager, api)
+        PlaybackBridgeService.setPauseStateListener { paused ->
+            sessionManager.onPowerampPausedChanged(paused)
+        }
         localAudioServer = LocalCachedAudioServer(
             db = db,
             cacheManager = cacheManager,
@@ -387,6 +392,7 @@ class PowerfinDocumentsProvider : DocumentsProvider() {
         if (cachedFile != null) {
             db.touchTrackAccess(track.id)
             context?.let { PlaybackBridgeService.acquireTrackLease(it, title, track.durationMs, traceStore) }
+            sessionManager.onTrackPlayRequested(track)
             val localUrl = localAudioServer.buildTrackUrl(track.id)
             traceStore.append("GET_URL \"$title\" cached=true bytes=${cachedFile.length()} dur=${durSec}s")
             return Bundle().apply {
@@ -409,6 +415,7 @@ class PowerfinDocumentsProvider : DocumentsProvider() {
         // Route uncached streaming through the local 127.0.0.1 bridge so Forward/Reverse Proxy auth,
         // live chunked transcodes, connection pooling, and single-pass offline caching all work together.
         context?.let { PlaybackBridgeService.acquireTrackLease(it, title, track.durationMs, traceStore) }
+        sessionManager.onTrackPlayRequested(track)
         val localUrl = localAudioServer.buildTrackUrl(track.id)
         traceStore.append("GET_URL \"$title\" cached=false dur=${durSec}s")
         return Bundle().apply {

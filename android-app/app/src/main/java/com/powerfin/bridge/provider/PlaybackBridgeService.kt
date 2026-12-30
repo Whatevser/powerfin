@@ -82,6 +82,7 @@ class PlaybackBridgeService : Service() {
             if (intent?.action != ACTION_POWERAMP_STATUS_CHANGED) return
             val paused = intent.getBooleanExtra("paused", false)
             isPowerampPaused.set(paused)
+            pauseStateListener?.invoke(paused)
             if (paused) {
                 leaseUntilMs.set(System.currentTimeMillis() + PlaybackBridgeLeasePolicy.PAUSED_STOP_GRACE_MS)
             } else {
@@ -246,6 +247,13 @@ class PlaybackBridgeService : Service() {
 
         @Volatile
         private var activeServiceInstance: PlaybackBridgeService? = null
+
+        @Volatile
+        private var pauseStateListener: ((Boolean) -> Unit)? = null
+
+        fun setPauseStateListener(listener: ((Boolean) -> Unit)?) {
+            pauseStateListener = listener
+        }
 
         fun isBatteryOptimizationIgnored(context: Context): Boolean {
             val pm = context.getSystemService(PowerManager::class.java) ?: return false

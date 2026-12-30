@@ -367,22 +367,6 @@ class PowerfinDatabase private constructor(context: Context) :
         }
     }
 
-    fun findTrackByTitleAndArtist(title: String, artist: String?): TrackEntity? {
-        val cleanTitle = title
-            .removeSuffix(" [Cached]")
-            .removeSuffix(" [Offline]")
-            .trim()
-        val sql = if (!artist.isNullOrBlank()) {
-            "SELECT * FROM tracks WHERE LOWER(title) = LOWER(?) AND (LOWER(artist) = LOWER(?) OR LOWER(album_artist) = LOWER(?)) LIMIT 1"
-        } else {
-            "SELECT * FROM tracks WHERE LOWER(title) = LOWER(?) LIMIT 1"
-        }
-        val args = if (!artist.isNullOrBlank()) arrayOf(cleanTitle, artist, artist) else arrayOf(cleanTitle)
-        readableDatabase.rawQuery(sql, args).use { c ->
-            return if (c.moveToFirst()) c.toTrackEntity() else null
-        }
-    }
-
     fun getAllAlbumsWithLastModified(): List<AlbumSummary> {
         val list = ArrayList<AlbumSummary>()
         readableDatabase.rawQuery(

@@ -1,8 +1,7 @@
-# Keep Android entry points, DocumentsProvider, BroadcastReceiver, and WorkManager workers
+# Keep Android entry points, DocumentsProvider, PlaybackBridgeService, and WorkManager workers
 -keep class com.powerfin.bridge.PowerfinApp { *; }
 -keep class com.powerfin.bridge.ui.MainActivity { *; }
 -keep class com.powerfin.bridge.provider.** { *; }
--keep class com.powerfin.bridge.poweramp.** { *; }
 -keep class com.powerfin.bridge.workers.** { *; }
 
 # Keep WorkManager CoroutineWorker constructors invoked via reflection
